@@ -1,33 +1,43 @@
 package app;
 
-public abstract class Oracules {
+import java.util.*;
 
-    private final String tema;
-    protected final int codigo;
-    protected final int importancia;
-    protected final int[] usoIA;
-    protected int popularidade;
+public abstract class Oracules<integer> {
+
+    private HashMap<integer, Oraculo> oraculos;
 
 
-    public Oracules(String tema, int codigo, int importancia, int[] usoIA) {
+    public Oracules() {
+        oraculos = new HashMap<>();
 
-        if (tema == null || tema.isBlank()) {throw new IllegalArgumentException("tema invalido");}
-
-        if (codigo < 0) {throw new IllegalArgumentException("codigo invalido");}
-
-        if (importancia < 0 || importancia > 10) {throw new IllegalArgumentException("importancia invalida");}
-
-        this.tema = tema;
-        this.codigo = codigo;
-        this.importancia = importancia;
-        this.usoIA = usoIA;
-        this.popularidade = 0;
     }
 
+    public void cadastrarDica(String descricao,String tema, int codigo, int importancia, int[] usoIA){
+        Dica dica = new Dica(descricao, tema, importancia, usoIA[]);
+        oraculos.put(codigo, dica);
+    }
 
+    public void cadastrarMinitutorial(String url, String tema, int nivelComplexidade, int codigo, int importancia, int[] usoIA){
+        MiniTutorial tutorial = new MiniTutorial(url, tema, nivelComplexidade, importancia, usoIA[]);
+        oraculos.put(codigo, tutorial);
+    }
 
-    public static void validarUsoIA(int[] usoIA) {
+    public void cadastrarRelato(String depoimento, String nomeAutora, int idadeAutora, String naturalidadeAutora, String tema, int codigo, int importancia, int[] usoIA){
 
+    }
 
+    public String listarOraculo(int codigo){
+
+        return "";
+    }
+
+    public String[] listarOraculosPorPopularidade(){
+
+        return new String[0];
+    }
+
+    public int importanciaVerificadaOraculo(int codigo){
+
+        return codigo;
     }
 }

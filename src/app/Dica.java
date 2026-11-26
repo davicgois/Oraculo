@@ -1,9 +1,17 @@
 package app;
 public class Dica extends Oracules {
+    private String descricao;
 
+    public Dica(String tema, int codigo, int importancia, int[] usoIA, String descricao) {
+        super();
+        this.descricao = descricao;
 
-    public Dica(String tema, int codigo, String tema1, int codigo1, int importancia, int[] usoIA) {
-        super(tema, codigo, importancia, usoIA);
+    }
 
+    @Override
+    public String toString() {
+        return "Dica{" +
+                "descricao='" + descricao + '\'' +
+                '}';
     }
 }

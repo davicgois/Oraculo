@@ -1,8 +1,16 @@
 package app;
 public class MiniTutorial extends Oracules {
+    String URL;
+    int complexidade;
 
+    public MiniTutorial(String tema, int codigo, int importancia, int[] usoIA, String URL, int complexidade) {
+        super();
+        this.URL = URL;
+        this.complexidade = complexidade;
+    }
 
-    public MiniTutorial(String tema, int codigo, String tema1, int codigo1, int importancia, int[] usoIA) {
-        super(tema, codigo, importancia, usoIA);
+    @Override
+    public String toString() {
+        return "MiniTutorial{}";
     }
 }
